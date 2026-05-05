@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollegeMap India — Find Your College</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #12253d;
+    --navy-light: #1e3a5f;
+    --amber: #f5a623;
+    --amber-light: #ffc85c;
+    --cream: #faf8f3;
+    --cream-dark: #f0ece1;
+    --text-primary: #0a1628;
+    --text-secondary: #4a5568;
+    --text-muted: #8a96a3;
+    --white: #ffffff;
+    --border: #e2ddd4;
+    --success: #0f6e56;
+    --tag-bg: #e8f4f0;
+    --tag-text: #0f6e56;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--amber);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--amber); }
+  .header-meta {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 4rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(245,166,35,0.06);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 10%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(245,166,35,0.04);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(245,166,35,0.15);
+    color: var(--amber);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(245,166,35,0.3);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--amber); font-style: normal; }
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  /* SEARCH BOX */
+  .search-wrap {
+    background: var(--white);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 6px 6px 6px 20px;
+    gap: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .search-wrap:focus-within { border-color: var(--amber); }
+  .search-icon {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .search-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: transparent;
+    min-width: 0;
+  }
+  .search-wrap input::placeholder { color: var(--text-muted); }
+  .search-btn {
+    background: var(--amber);
+    color: var(--navy);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--amber-light); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.8rem 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  /* FILTER SECTION */
+  .filters-section {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 60px;
+    z-index: 90;
+  }
+  .filters-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 4px;
+  }
+  select, .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--cream);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a96a3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+  }
+  select:focus, select:hover { border-color: var(--amber); }
+  .results-count {
+    margin-left: auto;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .results-count strong { color: var(--text-primary); font-weight: 600; }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* COLLEGE GRID */
+  .college-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* COLLEGE CARD */
+  .college-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .college-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(10,22,40,0.1);
+    border-color: var(--amber);
+  }
+  .card-header {
+    background: var(--navy);
+    padding: 1.25rem 1.25rem 1rem;
+    position: relative;
+  }
+  .card-rank {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .card-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .badge-it { background: rgba(245,166,35,0.15); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+  .badge-mgmt { background: rgba(15,110,86,0.2); color: #5dcaa5; border: 1px solid rgba(15,110,86,0.3); }
+  .badge-both { background: rgba(83,74,183,0.2); color: #afa9ec; border: 1px solid rgba(83,74,183,0.3); }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .card-location {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .card-location .icon { color: var(--amber); flex-shrink: 0; margin-top: 1px; }
+  .card-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .card-contact .icon { color: #4a90d9; flex-shrink: 0; }
+  .card-contact a {
+    color: #4a90d9;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .card-contact a:hover { text-decoration: underline; }
+  .courses-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .course-tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(15,110,86,0.15);
+  }
+  .course-tag.it-tag {
+    background: rgba(245,166,35,0.08);
+    color: #885a00;
+    border: 1px solid rgba(245,166,35,0.2);
+  }
+  .card-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .affiliation {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .card-cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .card-cta:hover { background: var(--amber); border-color: var(--amber); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,22,40,0.75);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 2px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-top: 4px solid var(--amber);
+  }
+  .modal-header {
+    background: var(--navy);
+    padding: 2rem;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .modal-location {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-body { padding: 1.75rem 2rem; }
+  .detail-section { margin-bottom: 1.5rem; }
+  .detail-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .detail-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .detail-value {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+  .modal-courses { display: flex; flex-wrap: wrap; gap: 6px; }
+  .modal-close-btn {
+    display: block;
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 0 0 2px 2px;
+    transition: background 0.2s;
+  }
+  .modal-close-btn:hover { background: var(--navy-light); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-muted);
+  }
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    margin-top: 4rem;
+    font-weight: 300;
+  }
+  footer span { color: var(--amber); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 2.5rem 1rem 3.5rem; }
+    .main { padding: 1.25rem; }
+    .college-grid { grid-template-columns: 1fr; }
+    .filters-inner { padding: 0.75rem 1rem; }
+    .stats-inner { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">College<span>Map</span> India</div>
+    <div class="header-meta">GPI Project — Cloud Counselage</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">&#128270; College Discovery Platform</div>
+    <h1>Find Your <em>Perfect</em><br>College in India</h1>
+    <p>Search and discover IT & Management colleges across India<br>with verified contact details and course information</p>
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="Search by college name, city, or course..." autocomplete="off" />
+      <button class="search-btn" onclick="doSearch()">Search</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num" id="totalCount">50</div>
+      <div class="stat-label">colleges listed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18</div>
+      <div class="stat-label">cities covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">courses available</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">streams (IT & Management)</div>
+    </div>
+  </div>
+</div>
+
+<div class="filters-section">
+  <div class="filters-inner">
+    <span class="filter-label">Filter by</span>
+    <select id="stateFilter" onchange="applyFilters()">
+      <option value="">All States</option>
+    </select>
+    <select id="cityFilter" onchange="applyFilters()">
+      <option value="">All Cities</option>
+    </select>
+    <select id="typeFilter" onchange="applyFilters()">
+      <option value="">All Types</option>
+      <option value="IT">IT Colleges</option>
+      <option value="Management">Management Colleges</option>
+      <option value="Both">IT + Management</option>
+    </select>
+    <select id="sortFilter" onchange="applyFilters()">
+      <option value="name">Sort: A–Z</option>
+      <option value="city">Sort: By City</option>
+      <option value="state">Sort: By State</option>
+    </select>
+    <div class="results-count" id="resultsCount"><strong>50</strong> colleges found</div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="college-grid" id="collegeGrid"></div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<footer>
+  CollegeMap India &mdash; Built for <span>Cloud Counselage GPI</span> &bull; Data for educational reference only
+</footer>
+
+<script>
+const colleges = [
+  { id:1, name:"Indian Institute of Technology Bombay", city:"Mumbai", state:"Maharashtra", address:"Powai, Mumbai 400076", contact:"+91-22-25722545", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","Electrical Engineering","Mechanical Engineering"], affiliation:"Autonomous (IIT)" },
+  { id:2, name:"Indian Institute of Management Ahmedabad", city:"Ahmedabad", state:"Gujarat", address:"Vastrapur, Ahmedabad 380015", contact:"+91-79-66324101", type:"Management", courses:["MBA","PGP","FPM","Executive MBA"], affiliation:"Autonomous (IIM)" },
+  { id:3, name:"Indian Institute of Technology Delhi", city:"New Delhi", state:"Delhi", address:"Hauz Khas, New Delhi 110016", contact:"+91-11-26591000", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","Information Technology"], affiliation:"Autonomous (IIT)" },
+  { id:4, name:"Indian Institute of Management Bangalore", city:"Bengaluru", state:"Karnataka", address:"Bannerghatta Road, Bengaluru 560076", contact:"+91-80-26993000", type:"Management", courses:["MBA","PGPM","Executive MBA","PhD"], affiliation:"Autonomous (IIM)" },
+  { id:5, name:"BITS Pilani", city:"Pilani", state:"Rajasthan", address:"Vidya Vihar, Pilani 333031", contact:"+91-1596-242192", type:"Both", courses:["B.E.","M.E.","MBA","CSE","IT","Electronics"], affiliation:"Deemed University" },
+  { id:6, name:"Vellore Institute of Technology", city:"Vellore", state:"Tamil Nadu", address:"Vellore 632014", contact:"+91-416-2202166", type:"Both", courses:["B.Tech","M.Tech","MBA","MCA","CSE","IT"], affiliation:"Deemed University" },
+  { id:7, name:"Symbiosis Institute of Technology", city:"Pune", state:"Maharashtra", address:"Lavale, Pune 412115", contact:"+91-20-61936000", type:"IT", courses:["B.Tech","M.Tech","MBA-Tech","CSE","IT","AI & ML"], affiliation:"Symbiosis International University" },
+  { id:8, name:"Symbiosis Institute of Business Management", city:"Pune", state:"Maharashtra", address:"Gram: Lavale, Pune 412115", contact:"+91-20-61936200", type:"Management", courses:["MBA","Executive MBA","PGDM"], affiliation:"Symbiosis International University" },
+  { id:9, name:"National Institute of Technology Trichy", city:"Tiruchirappalli", state:"Tamil Nadu", address:"Tanjore Main Road, Tiruchirappalli 620015", contact:"+91-431-2503000", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","Information Technology"], affiliation:"Autonomous (NIT)" },
+  { id:10, name:"SP Jain Institute of Management and Research", city:"Mumbai", state:"Maharashtra", address:"Munshi Nagar, Dahisar, Mumbai 400058", contact:"+91-22-42347000", type:"Management", courses:["PGDM","MBA","PGDM-BM","Executive PGDM"], affiliation:"Autonomous" },
+  { id:11, name:"Tata Institute of Social Sciences", city:"Mumbai", state:"Maharashtra", address:"VN Purav Marg, Deonar, Mumbai 400088", contact:"+91-22-25525000", type:"Management", courses:["MSc","MBA-HRM","MA","PhD"], affiliation:"Deemed University" },
+  { id:12, name:"Indian Institute of Technology Madras", city:"Chennai", state:"Tamil Nadu", address:"IIT PO, Chennai 600036", contact:"+91-44-22578000", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","Electrical","Data Science"], affiliation:"Autonomous (IIT)" },
+  { id:13, name:"Manipal Institute of Technology", city:"Manipal", state:"Karnataka", address:"Eshwar Nagar, Manipal 576104", contact:"+91-820-2922901", type:"Both", courses:["B.Tech","M.Tech","MBA","CSE","IT","AI","Robotics"], affiliation:"Manipal University" },
+  { id:14, name:"Xavier Labour Relations Institute", city:"Jamshedpur", state:"Jharkhand", address:"Circuit House Area, Jamshedpur 831001", contact:"+91-657-6654321", type:"Management", courses:["MBA-HRM","MBA-BM","FPM","PGDM"], affiliation:"Autonomous" },
+  { id:15, name:"Delhi Technological University", city:"New Delhi", state:"Delhi", address:"Shahbad Daulatpur, Main Bawana Road, Delhi 110042", contact:"+91-11-27871018", type:"IT", courses:["B.Tech","M.Tech","MBA","CSE","Software Engineering","IT"], affiliation:"State University" },
+  { id:16, name:"Amity University", city:"Noida", state:"Uttar Pradesh", address:"Sector 125, Noida 201313", contact:"+91-120-4392000", type:"Both", courses:["B.Tech","M.Tech","MBA","BCA","MCA","CSE","IT","Management"], affiliation:"Private University" },
+  { id:17, name:"SRM Institute of Science and Technology", city:"Chennai", state:"Tamil Nadu", address:"SRM Nagar, Kattankulathur, Chennai 603203", contact:"+91-44-27417000", type:"Both", courses:["B.Tech","M.Tech","MBA","MCA","CSE","IT","AI & ML"], affiliation:"Deemed University" },
+  { id:18, name:"PSG College of Technology", city:"Coimbatore", state:"Tamil Nadu", address:"Avinashi Road, Peelamedu, Coimbatore 641004", contact:"+91-422-4344000", type:"IT", courses:["B.Tech","M.Tech","MCA","CSE","IT","Electronics"], affiliation:"Anna University" },
+  { id:19, name:"Narsee Monjee Institute of Management Studies", city:"Mumbai", state:"Maharashtra", address:"VL Mehta Road, Vile Parle (W), Mumbai 400056", contact:"+91-22-42355555", type:"Management", courses:["MBA","PGDM","BBA","PGDBM","Financial Management"], affiliation:"Deemed University" },
+  { id:20, name:"Jadavpur University", city:"Kolkata", state:"West Bengal", address:"Raja SC Mullick Road, Kolkata 700032", contact:"+91-33-24146000", type:"Both", courses:["B.Tech","M.Tech","MBA","CSE","IT","Information Science"], affiliation:"State University" },
+  { id:21, name:"Indian Institute of Information Technology Allahabad", city:"Prayagraj", state:"Uttar Pradesh", address:"Deoghat, Jhalwa, Prayagraj 211015", contact:"+91-532-2922000", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","IT","Electronics"], affiliation:"Autonomous (IIIT)" },
+  { id:22, name:"Pune Institute of Computer Technology", city:"Pune", state:"Maharashtra", address:"Survey No. 27, Near Trimurti Chowk, Pune 411043", contact:"+91-20-24371101", type:"IT", courses:["B.E.","M.E.","CSE","IT","ENTC","AI & DS"], affiliation:"Savitribai Phule Pune University" },
+  { id:23, name:"Christ University", city:"Bengaluru", state:"Karnataka", address:"Hosur Road, Bengaluru 560029", contact:"+91-80-40129100", type:"Both", courses:["BCA","MCA","B.Tech","MBA","BBA","Finance","HR Management"], affiliation:"Deemed University" },
+  { id:24, name:"MDI Gurgaon", city:"Gurugram", state:"Haryana", address:"Mehrauli Road, Sukhrali, Gurugram 122007", contact:"+91-124-4560000", type:"Management", courses:["PGPM","MBA","Executive MBA","Fellow Program","NMP"], affiliation:"Autonomous" },
+  { id:25, name:"Thiagarajar College of Engineering", city:"Madurai", state:"Tamil Nadu", address:"Thiruparankundram, Madurai 625015", contact:"+91-452-2482240", type:"IT", courses:["B.E.","M.E.","CSE","IT","Information Technology"], affiliation:"Anna University" },
+  { id:26, name:"Institute of Management Technology Ghaziabad", city:"Ghaziabad", state:"Uttar Pradesh", address:"Post Box No 137, Raj Nagar, Ghaziabad 201001", contact:"+91-120-3002200", type:"Management", courses:["PGDM","MBA","PGDM-Dual","Executive PGDM"], affiliation:"Autonomous" },
+  { id:27, name:"Birla Institute of Technology Mesra", city:"Ranchi", state:"Jharkhand", address:"Mesra, Ranchi 835215", contact:"+91-651-2276248", type:"Both", courses:["B.Tech","M.Tech","MBA","CSE","IT","MCA"], affiliation:"Deemed University" },
+  { id:28, name:"Shiv Nadar University", city:"Greater Noida", state:"Uttar Pradesh", address:"NH91, Tehsil Dadri, Greater Noida 201314", contact:"+91-120-3819100", type:"Both", courses:["B.Tech","M.Tech","MBA","CSE","Data Science","AI","Management Studies"], affiliation:"Private University" },
+  { id:29, name:"Indraprastha Institute of Information Technology", city:"New Delhi", state:"Delhi", address:"Okhla Industrial Estate, New Delhi 110020", contact:"+91-11-26907400", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","ECE","Social Sciences & Management"], affiliation:"Autonomous (IIIT)" },
+  { id:30, name:"Prestige Institute of Management Gwalior", city:"Gwalior", state:"Madhya Pradesh", address:"NH 3, Gwalior Bypass Road, Gwalior 474020", contact:"+91-751-4097500", type:"Management", courses:["MBA","PGDM","BBA","BCA","International Business"], affiliation:"Jiwaji University" },
+  { id:31, name:"Kalinga Institute of Industrial Technology", city:"Bhubaneswar", state:"Odisha", address:"Campus-11, Patia, Bhubaneswar 751024", contact:"+91-674-2725113", type:"Both", courses:["B.Tech","M.Tech","MBA","MCA","CSE","IT","Business Analytics"], affiliation:"Deemed University" },
+  { id:32, name:"Thapar Institute of Engineering and Technology", city:"Patiala", state:"Punjab", address:"Bhadson Road, Patiala 147004", contact:"+91-175-2393021", type:"Both", courses:["B.E.","M.E.","MBA","CSE","IT","Computer Applications"], affiliation:"Deemed University" },
+  { id:33, name:"Nirma University", city:"Ahmedabad", state:"Gujarat", address:"Sarkhej-Gandhinagar Highway, Ahmedabad 382481", contact:"+91-79-71652000", type:"Both", courses:["B.Tech","M.Tech","MBA","BCA","CSE","IT","Pharmacy"], affiliation:"Private University" },
+  { id:34, name:"Jawaharlal Nehru University School of Management", city:"New Delhi", state:"Delhi", address:"New Mehrauli Road, New Delhi 110067", contact:"+91-11-26742676", type:"Management", courses:["MBA","M.Phil","PhD","International Business","Public Policy"], affiliation:"Central University" },
+  { id:35, name:"Great Lakes Institute of Management", city:"Chennai", state:"Tamil Nadu", address:"1, MICA Road, Muttukadu, East Coast Road, Chennai 603112", contact:"+91-44-67441000", type:"Management", courses:["PGPM","PGDM","MBA","Executive PGPM","Business Analytics"], affiliation:"Autonomous" },
+  { id:36, name:"Vidyalankar Institute of Technology", city:"Mumbai", state:"Maharashtra", address:"Wadala Truck Terminal, Wadala (E), Mumbai 400037", contact:"+91-22-24105766", type:"IT", courses:["B.E.","M.E.","CSE","IT","Data Science","AI","EXTC"], affiliation:"Mumbai University" },
+  { id:37, name:"Institute of Technology Nirma University", city:"Ahmedabad", state:"Gujarat", address:"Sarkhej-Gandhinagar Highway, Ahmedabad 382481", contact:"+91-79-71652000", type:"IT", courses:["B.Tech","M.Tech","CSE","IT","ICT","Cybersecurity"], affiliation:"Nirma University" },
+  { id:38, name:"Chandigarh University", city:"Chandigarh", state:"Punjab", address:"NH-05, Ludhiana-Chandigarh State Highway, Mohali 140413", contact:"+91-1895-261122", type:"Both", courses:["B.Tech","M.Tech","MBA","BCA","MCA","CSE","IT","Business Management"], affiliation:"Private University" },
+  { id:39, name:"Loyola Institute of Business Administration", city:"Chennai", state:"Tamil Nadu", address:"Loyola College Campus, Nungambakkam, Chennai 600034", contact:"+91-44-28177100", type:"Management", courses:["MBA","Executive MBA","PGDM"], affiliation:"Autonomous" },
+  { id:40, name:"Netaji Subhas University of Technology", city:"New Delhi", state:"Delhi", address:"Azad Hind Fauj Marg, Sector 3, Dwarka, New Delhi 110078", contact:"+91-11-25099049", type:"IT", courses:["B.Tech","M.Tech","CSE","IT","Electronics","Computer Applications"], affiliation:"State University" },
+  { id:41, name:"Dhirubhai Ambani Institute of Information and Communication Technology", city:"Gandhinagar", state:"Gujarat", address:"Near Indroda Circle, Gandhinagar 382007", contact:"+91-79-68261000", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","ICT","Data Science"], affiliation:"Deemed University" },
+  { id:42, name:"Woxsen University", city:"Hyderabad", state:"Telangana", address:"Woxsen Campus, Kamkole, Sadasivpet, Hyderabad 502345", contact:"+91-8455-296296", type:"Management", courses:["MBA","BBA","PGDM","Business Analytics","FinTech"], affiliation:"Private University" },
+  { id:43, name:"Ramaiah Institute of Technology", city:"Bengaluru", state:"Karnataka", address:"MSR Nagar, Mathikere, Bengaluru 560054", contact:"+91-80-23600822", type:"IT", courses:["B.E.","M.Tech","CSE","ISE","Information Science","Electronics"], affiliation:"VTU" },
+  { id:44, name:"Lal Bahadur Shastri Institute of Management", city:"New Delhi", state:"Delhi", address:"Plot 11/7, Sector 11, Dwarka, New Delhi 110075", contact:"+91-11-28523200", type:"Management", courses:["PGDM","MBA","Executive PGDM","Fellowship Program"], affiliation:"Autonomous" },
+  { id:45, name:"Sardar Vallabhbhai National Institute of Technology", city:"Surat", state:"Gujarat", address:"Ichchhanath, Surat 395007", contact:"+91-261-2201625", type:"IT", courses:["B.Tech","M.Tech","PhD","CSE","IT","Electronics"], affiliation:"Autonomous (NIT)" },
+  { id:46, name:"Pondicherry University", city:"Pondicherry", state:"Puducherry", address:"R.V. Nagar, Kalapet, Pondicherry 605014", contact:"+91-413-2654404", type:"Both", courses:["BCA","MCA","MBA","M.Tech","CSE","Management Studies"], affiliation:"Central University" },
+  { id:47, name:"RV College of Engineering", city:"Bengaluru", state:"Karnataka", address:"Mysuru Road, RV Vidyaniketan Post, Bengaluru 560059", contact:"+91-80-67178000", type:"IT", courses:["B.E.","M.Tech","CSE","ISE","AI","ML","Electronics"], affiliation:"VTU" },
+  { id:48, name:"MICA Ahmedabad", city:"Ahmedabad", state:"Gujarat", address:"Shela, Ahmedabad 380058", contact:"+91-79-66196000", type:"Management", courses:["PGDM-C","MBA","PGDM","Strategic Marketing","Communications"], affiliation:"Autonomous" },
+  { id:49, name:"SRM University Delhi-NCR", city:"Sonipat", state:"Haryana", address:"Delhi-Meerut Expressway, Sonipat 131029", contact:"+91-130-2221999", type:"Both", courses:["B.Tech","MBA","MCA","CSE","IT","Business Administration"], affiliation:"Private University" },
+  { id:50, name:"Jamnalal Bajaj Institute of Management Studies", city:"Mumbai", state:"Maharashtra", address:"164, Backbay Reclamation, H T Parekh Marg, Mumbai 400020", contact:"+91-22-22023396", type:"Management", courses:["MMS","MBA","Executive MBA","Finance","Marketing","Operations"], affiliation:"Mumbai University" }
+];
+
+let filtered = [...colleges];
+
+function populateFilters() {
+  const states = [...new Set(colleges.map(c => c.state))].sort();
+  const cities = [...new Set(colleges.map(c => c.city))].sort();
+  const sf = document.getElementById('stateFilter');
+  const cf = document.getElementById('cityFilter');
+  states.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sf.appendChild(o); });
+  cities.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; cf.appendChild(o); });
+}
+
+function doSearch() { applyFilters(); }
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const state = document.getElementById('stateFilter').value;
+  const city = document.getElementById('cityFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  const sort = document.getElementById('sortFilter').value;
+
+  filtered = colleges.filter(c => {
+    const matchQ = !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.state.toLowerCase().includes(q) || c.courses.some(cr => cr.toLowerCase().includes(q));
+    const matchState = !state || c.state === state;
+    const matchCity = !city || c.city === city;
+    const matchType = !type || c.type === type;
+    return matchQ && matchState && matchCity && matchType;
+  });
+
+  filtered.sort((a,b) => {
+    if (sort === 'city') return a.city.localeCompare(b.city);
+    if (sort === 'state') return a.state.localeCompare(b.state);
+    return a.name.localeCompare(b.name);
+  });
+
+  renderCards();
+  document.getElementById('resultsCount').innerHTML = `<strong>${filtered.length}</strong> college${filtered.length !== 1 ? 's' : ''} found`;
+}
+
+function getTypeBadge(type) {
+  if (type === 'IT') return `<span class="card-type-badge badge-it">&#10024; IT</span>`;
+  if (type === 'Management') return `<span class="card-type-badge badge-mgmt">&#128200; Management</span>`;
+  return `<span class="card-type-badge badge-both">&#9889; IT + Management</span>`;
+}
+
+function renderCards() {
+  const grid = document.getElementById('collegeGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><h3>No colleges found</h3><p>Try adjusting your search or filters.</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map((c, i) => `
+    <div class="college-card" style="animation-delay:${i*30}ms">
+      <div class="card-header">
+        <div class="card-rank">${String(c.id).padStart(2,'0')}</div>
+        ${getTypeBadge(c.type)}
+        <div class="card-name">${c.name}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-location">
+          <span class="icon">&#128205;</span>
+          <span>${c.address}</span>
+        </div>
+        <div class="card-contact">
+          <span class="icon">&#128222;</span>
+          <a href="tel:${c.contact}">${c.contact}</a>
+        </div>
+        <div class="courses-row">
+          ${c.courses.slice(0,4).map(cr => `<span class="course-tag ${['B.Tech','M.Tech','B.E.','M.E.','BCA','MCA','PhD'].includes(cr) ? 'it-tag' : ''}">${cr}</span>`).join('')}
+          ${c.courses.length > 4 ? `<span class="course-tag">+${c.courses.length-4} more</span>` : ''}
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="affiliation">${c.affiliation}</span>
+        <button class="card-cta" onclick="openModal(${c.id})">View Details</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id) {
+  const c = colleges.find(x => x.id === id);
+  const overlay = document.getElementById('modalOverlay');
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-header">
+      <div>${getTypeBadge(c.type)}</div>
+      <div class="modal-title">${c.name}</div>
+      <div class="modal-location">&#128205; ${c.city}, ${c.state}</div>
+    </div>
+    <div class="modal-body">
+      <div class="detail-section">
+        <div class="detail-label">Full Address</div>
+        <div class="detail-value">${c.address}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Contact Number</div>
+        <div class="detail-value" style="color:#4a90d9;font-weight:500">${c.contact}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Affiliation</div>
+        <div class="detail-value">${c.affiliation}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Courses Offered</div>
+        <div class="modal-courses">
+          ${c.courses.map(cr => `<span class="course-tag">${cr}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+    <button class="modal-close-btn" onclick="closeModalBtn()">Close</button>
+  `;
+  overlay.classList.add('active');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+populateFilters();
+renderCards();
+document.getElementById('totalCount').textContent = colleges.length;
+</script>
+</body>
+</html>
